@@ -15,6 +15,11 @@ def shin(k, name, st, n, adult, student, tel, start, end="5:00", drinks="Free so
     return dict(id=k, name=name, station=st, page=f"{K}{n}.html", plan=(start, end), base=(adult, student),
         need=MEMBER, drinks=drinks, tel=tel, book=book)
 
+def kaikatsu(k, name, st, n, adult, student, tel, night8=None):
+    alt = {"alt": ("8-hour night pack", (night8, round(night8 * .8)))} if night8 else {}
+    return dict(id=k, name="Kaikatsu CLUB " + name, station=st, page=f"https://www.kaikatsu.jp/shop/detail/{n}.html", plan=("Any time", "9 hours"),
+        base=(adult, student), about=True, need="Free membership. Gakusei: 20% off with student ID", drinks="Free soft drinks", tel=tel, book=None, **alt)
+
 SHOPS = [
  r1("r1-kichijoji", "Round1 Kichijoji", "Kichijoji", "tokyo-kichijoji.html", 2260, 1580, "0422-29-1052"),
  r1("r1-yokohama", "Round1 Yokohama West Exit", "Yokohama", "kanagawa-yokohamaekinisiguti.html", 2260, 1680, "045-412-0888"),
@@ -23,7 +28,7 @@ SHOPS = [
  shin("tennocho", "American Dream Tennocho", "Tennocho", "00590", 2250, 2000, "050-1807-8938", "21:00"),
  shin("hakusan", "Karaoke ALL Hakusan", "Hakusan", "00583", 2600, 2200, "050-1807-8860", "19:00"),
  dict(id="bunko", name="Kaikatsu CLUB Kanazawa-Bunko", station="Kanazawa-Bunko", page="https://www.kaikatsu.jp/shop/detail/20705.html",
-      plan=("Any time", "9 hours"), base=(2530, 2530), drinks="Free soft drinks", tel="045-791-1888", book=None),
+      plan=("Any time", "9 hours"), base=(2530, 2530), alt=("8-hour night pack", (2090, 2090)), drinks="Free soft drinks", tel="045-791-1888", book=None),
  shin("sasazuka", "Karaoke ALL Sasazuka", "Sasazuka", "00576", 2800, 2300, "050-1807-8764", "19:00"),
  dict(id="omori", name="Kaikatsu CLUB Omori", station="Omori", page="https://www.kaikatsu.jp/shop/detail/20320.html",
       plan=("Any time", "9 hours"), base=(2860, 2288), about=True, drinks="Free soft drinks", tel="03-5718-1488", book=None),
@@ -56,4 +61,22 @@ SHOPS = [
  shin("komone", "BanBan Komone", "Kotake-Mukaihara", "00024", 3300, 2700, "050-3184-0678", "18:00", book="https://res-reserve.com/restaurants/banban129838"),
  dict(id="sengawa", name="Côte d'Azur Sengawa", station="Sengawa", page="https://www.cotedazur.jp/branch/detail/10141.html",
       plan=("18:00", "5:00"), base=(3110, 3060), extra=385, need=CARD, drinks="Soft drink bar in the price", tel="03-5315-1288", book="https://www.hotpepper.jp/strJ000763961/yoyaku/hpds/"),
+ kaikatsu("k_kawaguchi", "Kawaguchi", "Kawaguchi", "20251", 2860, 2288, "048-240-1288", night8=2220),
+ kaikatsu("k_ichikawa", "Ichikawa", "Ichikawa", "20275", 2860, 2288, "047-325-6588"),
+ kaikatsu("k_asaka", "Asaka", "Asaka", "20925", 2870, 2296, "048-451-7338", night8=2230),
+ kaikatsu("k_shiki", "Shiki", "Shiki", "20256", 2870, 2296, "048-470-0488", night8=2230),
+ kaikatsu("k_niiza", "Niiza", "Niiza", "20258", 2870, 2296, "048-480-4488", night8=2230),
+ kaikatsu("k_higashikawaguchi", "Higashi-Kawaguchi", "Higashi-Kawaguchi", "20237", 2540, 2032, "048-812-2888", night8=2030),
+ kaikatsu("k_mabashi", "Matsudo Mabashi", "Mabashi", "20285", 2870, 2296, "047-343-3588", night8=2230),
+ kaikatsu("k_kokuryo", "Chofu Kokuryo", "Kokuryo", "20326", 2870, 2296, "042-443-3288", night8=2230),
+ kaikatsu("k_nerima", "Nerima Sasame-dori", "Nerima-Takanodai", "20308", 2870, 2296, "03-5923-0588"),
+ kaikatsu("k_higashimurayama", "Higashi-Murayama", "Higashi-Murayama", "20313", 2870, 2296, "042-399-1088", night8=2230),
+ kaikatsu("k_kitayamata", "Yokohama Kitayamata", "Kita-Yamata", "20332", 2970, 2376, "045-593-6348", night8=2330),
+ kaikatsu("k_yurigaoka", "Yurigaoka", "Yomiuriland-mae", "20391", 2980, 2384, "044-969-1088", night8=2340),
+ dict(id="karasuyama", name="Côte d'Azur Chitose-Karasuyama", station="Chitose-Karasuyama", page="https://www.cotedazur.jp/branch/detail/10249.html",
+      plan=("18:00", "5:00"), base=(3530, 3130), extra=385, need=CARD, drinks="Soft drink bar in the price", tel="03-5969-2088", book="https://www.hotpepper.jp/strJ001177125/yoyaku/hpds/"),
+ dict(id="centerminami", name="Côte d'Azur Center-Minami", station="Center-Minami", page="https://www.cotedazur.jp/branch/detail/10115.html",
+      plan=("18:00", "5:00"), base=(3300, 2960), extra=385, need=CARD, drinks="Soft drink bar in the price", tel="045-948-4188", book="https://www.hotpepper.jp/strJ000724613/yoyaku/hpds/"),
+ dict(id="tsurumi", name="Côte d'Azur Tsurumi", station="Tsurumi", page="https://www.cotedazur.jp/branch/detail/10129.html",
+      plan=("18:00", "5:00"), base=(3250, 3050), extra=385, need=CARD, drinks="Soft drink bar in the price", tel="045-580-0288", book="https://www.hotpepper.jp/strJ001110968/yoyaku/hpds/"),
 ]

@@ -29,9 +29,10 @@ for s in SHOPS:
     rows.append((ct or tot, s, base, tot, cp, ct))
 rows.sort(key=lambda r: r[0])
 
-def price(b, c, about=False, bar=0):
+def price(b, c, about=False, bar=0, alt=None):
     a = "about " if about else ""
     r = lambda n: yen(math.ceil(n))
+    if alt: return f'<span class="w"><b class="p">{a}{r(b)}</b></span><span class="w"><i>{alt[0]}</i><span class="p">{a}{r(alt[1])}</span></span>'
     if bar: return f'<span class="w"><b class="p">{r(b)}</b></span><span class="w"><i>With drink bar</i><span class="p">about {r(b + bar)}</span></span>'
     if c is None: return f'<b class="p">{a}{r(b)}</b>'
     return f'<span class="w"><i>With coupon</i><b class="p hot">{r(c)}</b></span><span class="w"><i>Without</i><b class="p">{a}{r(b)}</b></span>'
@@ -42,6 +43,7 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     q = urllib.parse.quote(s["name"].replace("West Exit", "").strip() + " " + g["addr"])
     c = s.get("coupon"); ab = s.get("about")
     deal = []
+    al = s.get("alt"); alt = [(al[0], v) for v in (al[1][0], al[1][1], four(al[1]))] if al else [None] * 3
     if c: deal.append(f'<a href="{e(c["url"])}">{e(c["name"])}</a><small>{e(c["note"])}</small>')
     if s.get("need"): deal.append(f'<small>{e(s["need"])}</small>')
     deal = "".join(deal) or '<small>None</small>'
@@ -57,9 +59,9 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
 <th scope="row"><span class="h"><span class="n">{n}</span><a href="{e(s["page"])}">{e(s["name"])}</a></span></th>
 <td >{e(s["station"])}</td>
 <td >{plan}</td>
-<td >{price(base[0], cp and cp[0], bar=s.get("bar", 0))}</td>
-<td >{price(base[1], cp and cp[1], ab, s.get("bar", 0))}</td>
-<td  class="tot">{price(tot, ct, ab, 4 * s.get("bar", 0))}</td>
+<td >{price(base[0], cp and cp[0], bar=s.get("bar", 0), alt=alt[0])}</td>
+<td >{price(base[1], cp and cp[1], ab, s.get("bar", 0), alt[1])}</td>
+<td  class="tot">{price(tot, ct, ab, 4 * s.get("bar", 0), alt[2])}</td>
 <td >{deal}</td>
 <td >{e(s["drinks"])}</td>
 <td ><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query={q}"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate({b:.0f}deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span>{dist} km {d}</span></a></td>
