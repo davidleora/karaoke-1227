@@ -1,15 +1,13 @@
 K = "https://karaoke-shin.jp/shop-list/"
 R = "https://www.round1.co.jp/shop/ryokin/"
 RB = "https://www.round1.co.jp/yoyaku/datetime/select_store/?target=2"
-APP = "https://www.round1.co.jp/poke/smartphone.html"
-R1 = {"name": "Round1 app, first install only: karaoke free time 50% off", "note": "Register by 12/26 23:59 to use it on 12/27", "url": APP}
 MEMBER = "Member price: 1 free app member per group"
 CARD = "Member price: 1 card per group, ¥385 (in the total)"
 
 def r1(k, name, st, page, adult, student, tel):
     o = 440
     return dict(id=k, name=name, station=st, page=R + page, plan=("18:00", "6:00"),
-        base=(adult + o, student + o), coupon=dict(R1, prices=(adult // 2 + o, student // 2 + o)),
+        base=(adult + o, student + o),
         drinks="1 order each (¥440, in the price). Own drinks OK", tel=tel, book=RB)
 
 def shin(k, name, st, n, adult, student, tel, start, end="5:00", drinks="Free soft drinks", book=None):
