@@ -20,6 +20,13 @@ h1 span{color:var(--hot)}
 a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .wrap{padding:0 24px 40px}
+.sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 24px 14px;font-size:16px}
+.sort span{color:var(--dim);margin-right:4px}
+.sort button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;color:inherit;font:inherit;cursor:pointer}
+.sort button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:700}
+thead button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+thead button[aria-pressed=true]{color:var(--hot);text-decoration:none}
+[data-d=up][aria-pressed=true]::after{content:" ↑"}[data-d=down][aria-pressed=true]::after{content:" ↓"}
 table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
 thead th{position:sticky;top:0;z-index:1;background:var(--bg);text-align:left;font-size:15px;font-weight:600;color:var(--dim);padding:10px 8px;border-bottom:2px solid var(--line);vertical-align:bottom}
 thead small{display:block;font-weight:400;font-size:14px}
@@ -40,7 +47,7 @@ td:nth-child(7){min-width:160px}td:nth-child(8){min-width:104px}
 .map svg{width:18px;height:18px;fill:var(--hot);flex:none}
 .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 @media(max-width:1419px){
-header{padding:18px 16px 12px}h1{font-size:26px}.wrap{padding:0 12px 32px}
+header{padding:18px 16px 12px}h1{font-size:26px}.wrap{padding:0 12px 32px}.sort{padding:0 16px 14px}.sort span{flex-basis:100%}.sort button{padding:0 14px}
 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 table,tbody{display:block}
 tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
@@ -62,9 +69,11 @@ td:nth-child(n+7){grid-column:1/-1}
 <span class="up">Updated {{UPDATED}}</span>
 <button id="t" type="button">Light</button>
 </header>
+<div class="sort" role="group" aria-label="Sort by"><span>Sort by</span>
+<button type="button" data-s="total">Total for 4</button><button type="button" data-s="adult">Shakaijin</button><button type="button" data-s="student">Gakusei</button><button type="button" data-s="start">Start time</button><button type="button" data-s="km">Distance</button></div>
 <div class="wrap">
 <table>
-<thead><tr><th scope="col">Place</th><th scope="col">Station</th><th scope="col">Night plan starts</th><th scope="col">Shakaijin</th><th scope="col">Gakusei</th><th scope="col">4 people<small>2 Shakaijin + 2 Gakusei</small></th><th scope="col">Coupon</th><th scope="col">Drinks</th><th scope="col">Map<small>straight line from Shinjuku Station</small></th><th scope="col">Reserve</th></tr></thead>
+<thead><tr><th scope="col">Place</th><th scope="col">Station</th><th scope="col" data-c="start"><button type="button" data-s="start">Night plan starts</button></th><th scope="col" data-c="adult"><button type="button" data-s="adult">Shakaijin</button></th><th scope="col" data-c="student"><button type="button" data-s="student">Gakusei</button></th><th scope="col" data-c="total"><button type="button" data-s="total">4 people</button><small>2 Shakaijin + 2 Gakusei</small></th><th scope="col">Coupon</th><th scope="col">Drinks</th><th scope="col" data-c="km"><button type="button" data-s="km">Map</button><small>straight line from Shinjuku Station</small></th><th scope="col">Reserve</th></tr></thead>
 <tbody>
 {{ROWS}}
 </tbody>
@@ -75,6 +84,12 @@ const r=document.documentElement,b=document.getElementById('t');
 const set=v=>{r.dataset.theme=v;b.textContent=v==='light'?'Dim':'Light';try{localStorage.setItem('theme',v)}catch(e){}};
 let v='dim';try{v=localStorage.getItem('theme')||v}catch(e){}
 set(v);b.onclick=()=>set(r.dataset.theme==='light'?'dim':'light');
+const tb=document.querySelector('tbody'),bs=[...document.querySelectorAll('[data-s]')];
+let k='total',d=1;
+const sort=()=>{[...tb.rows].sort((x,y)=>(x.dataset[k]-y.dataset[k])*d||x.dataset.total-y.dataset.total||x.dataset.km-y.dataset.km).forEach((t,i)=>{t.querySelector('.n').textContent=i+1;tb.append(t)});
+bs.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===k);b.dataset.d=d>0?'up':'down'});
+document.querySelectorAll('[data-c]').forEach(h=>h.dataset.c===k?h.setAttribute('aria-sort',d>0?'ascending':'descending'):h.removeAttribute('aria-sort'))};
+bs.forEach(b=>b.addEventListener('click',()=>{d=b.dataset.s===k?-d:1;k=b.dataset.s;sort()}));sort();
 </script>
 </body>
 </html>

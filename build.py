@@ -50,7 +50,9 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     book = f'<a class="btn go" href="{e(s["book"])}">Book online</a>' if s["book"] else ""
     ask = "<small>Ask if they take bookings</small>" if s["id"] == "bunko" else ""
     dist = f"{km:.1f}" if km >= 1 else f"{km:.1f}"
-    tr.append(f'''<tr>
+    lo = cp or base
+    start = 0 if st == "Any time" else int(st[:2])
+    tr.append(f'''<tr data-total="{ct or tot}" data-adult="{lo[0]}" data-student="{lo[1]}" data-start="{start}" data-km="{km:.2f}">
 <th scope="row"><span class="h"><span class="n">{n}</span><a href="{e(s["page"])}">{e(s["name"])}</a></span></th>
 <td data-l="Station">{e(s["station"])}</td>
 <td data-l="Night plan starts">{plan}</td>

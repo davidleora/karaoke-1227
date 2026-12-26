@@ -20,6 +20,13 @@ h1 span{color:var(--hot)}
 a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .wrap{padding:0 24px 40px}
+.sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 24px 14px;font-size:16px}
+.sort span{color:var(--dim);margin-right:4px}
+.sort button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;color:inherit;font:inherit;cursor:pointer}
+.sort button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:700}
+thead button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+thead button[aria-pressed=true]{color:var(--hot);text-decoration:none}
+[data-d=up][aria-pressed=true]::after{content:" ↑"}[data-d=down][aria-pressed=true]::after{content:" ↓"}
 table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
 thead th{position:sticky;top:0;z-index:1;background:var(--bg);text-align:left;font-size:15px;font-weight:600;color:var(--dim);padding:10px 8px;border-bottom:2px solid var(--line);vertical-align:bottom}
 thead small{display:block;font-weight:400;font-size:14px}
@@ -40,7 +47,7 @@ td:nth-child(7){min-width:160px}td:nth-child(8){min-width:104px}
 .map svg{width:18px;height:18px;fill:var(--hot);flex:none}
 .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 @media(max-width:1419px){
-header{padding:18px 16px 12px}h1{font-size:26px}.wrap{padding:0 12px 32px}
+header{padding:18px 16px 12px}h1{font-size:26px}.wrap{padding:0 12px 32px}.sort{padding:0 16px 14px}.sort span{flex-basis:100%}.sort button{padding:0 14px}
 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 table,tbody{display:block}
 tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
@@ -59,14 +66,16 @@ td:nth-child(n+7){grid-column:1/-1}
 <body>
 <header>
 <h1>All-night karaoke, <span>Sun 27 Dec</span></h1>
-<span class="up">Updated 12/26 15:52</span>
+<span class="up">Updated 12/26 15:55</span>
 <button id="t" type="button">Light</button>
 </header>
+<div class="sort" role="group" aria-label="Sort by"><span>Sort by</span>
+<button type="button" data-s="total">Total for 4</button><button type="button" data-s="adult">Shakaijin</button><button type="button" data-s="student">Gakusei</button><button type="button" data-s="start">Start time</button><button type="button" data-s="km">Distance</button></div>
 <div class="wrap">
 <table>
-<thead><tr><th scope="col">Place</th><th scope="col">Station</th><th scope="col">Night plan starts</th><th scope="col">Shakaijin</th><th scope="col">Gakusei</th><th scope="col">4 people<small>2 Shakaijin + 2 Gakusei</small></th><th scope="col">Coupon</th><th scope="col">Drinks</th><th scope="col">Map<small>straight line from Shinjuku Station</small></th><th scope="col">Reserve</th></tr></thead>
+<thead><tr><th scope="col">Place</th><th scope="col">Station</th><th scope="col" data-c="start"><button type="button" data-s="start">Night plan starts</button></th><th scope="col" data-c="adult"><button type="button" data-s="adult">Shakaijin</button></th><th scope="col" data-c="student"><button type="button" data-s="student">Gakusei</button></th><th scope="col" data-c="total"><button type="button" data-s="total">4 people</button><small>2 Shakaijin + 2 Gakusei</small></th><th scope="col">Coupon</th><th scope="col">Drinks</th><th scope="col" data-c="km"><button type="button" data-s="km">Map</button><small>straight line from Shinjuku Station</small></th><th scope="col">Reserve</th></tr></thead>
 <tbody>
-<tr>
+<tr data-total="5600" data-adult="1570" data-student="1230" data-start="18" data-km="10.95">
 <th scope="row"><span class="h"><span class="n">1</span><a href="https://www.round1.co.jp/shop/ryokin/tokyo-kichijoji.html">Round1 Kichijoji</a></span></th>
 <td data-l="Station">Kichijoji</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 6:00</small></td>
@@ -78,7 +87,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Round1%20Kichijoji%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA1%E4%B8%81%E7%9B%AE11%E7%95%AA22%E5%8F%B7"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(280deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>11.0 km west</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://www.round1.co.jp/yoyaku/datetime/select_store/?target=2">Book online</a><a class="btn" href="tel:0422291052">0422-29-1052</a></span></td>
 </tr>
-<tr>
+<tr data-total="5700" data-adult="1570" data-student="1280" data-start="18" data-km="26.18">
 <th scope="row"><span class="h"><span class="n">2</span><a href="https://www.round1.co.jp/shop/ryokin/kanagawa-yokohamaekinisiguti.html">Round1 Yokohama West Exit</a></span></th>
 <td data-l="Station">Yokohama</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 6:00</small></td>
@@ -90,7 +99,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Round1%20Yokohama%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%B9%B82-8-16"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(197deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>26.2 km south</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://www.round1.co.jp/yoyaku/datetime/select_store/?target=2">Book online</a><a class="btn" href="tel:0454120888">045-412-0888</a></span></td>
 </tr>
-<tr>
+<tr data-total="5900" data-adult="1570" data-student="1380" data-start="18" data-km="4.67">
 <th scope="row"><span class="h"><span class="n">3</span><a href="https://www.round1.co.jp/shop/ryokin/tokyo-ikebukuro.html">Round1 Ikebukuro</a></span></th>
 <td data-l="Station">Ikebukuro</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 6:00</small></td>
@@ -102,7 +111,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Round1%20Ikebukuro%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%9D%B1%E6%B1%A0%E8%A2%8B1%E4%B8%81%E7%9B%AE14%E7%95%AA1%E5%8F%B7"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(16deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>4.7 km north</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://www.round1.co.jp/yoyaku/datetime/select_store/?target=2">Book online</a><a class="btn" href="tel:0359280222">03-5928-0222</a></span></td>
 </tr>
-<tr>
+<tr data-total="6650" data-adult="1662.5" data-student="1662.5" data-start="23" data-km="0.47">
 <th scope="row"><span class="h"><span class="n">4</span><a href="https://glanza-k.com/shop/tokyo/shinjukuyasukunidori/">GLANZA Shinjuku Yasukuni-dori</a></span></th>
 <td data-l="Station">Shinjuku</td>
 <td data-l="Night plan starts"><b>23:00</b><small>until 5:00</small></td>
@@ -114,7 +123,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=GLANZA%20Shinjuku%20Yasukuni-dori%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA1-16-1"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(18deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>0.5 km north</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://reserve.joysound.com/reserve/shop_search?prefecture_id=13&amp;location_cd=259">Book online</a><a class="btn" href="tel:0363021328">03-6302-1328</a></span></td>
 </tr>
-<tr>
+<tr data-total="7800" data-adult="2600" data-student="1300" data-start="18" data-km="33.24">
 <th scope="row"><span class="h"><span class="n">5</span><a href="https://karaoke-shin.jp/shop-list/00078.html">BanBan Ageo East Exit</a></span></th>
 <td data-l="Station">Ageo</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 5:00</small></td>
@@ -126,7 +135,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=BanBan%20Ageo%20East%20Exit%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E4%B8%8A%E5%B0%BE%E5%B8%82%E4%B8%8A%E7%94%BA1-1-1"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(342deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>33.2 km north</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://res-reserve.com/restaurants/banban127385">Book online</a><a class="btn" href="tel:05031340549">050-3134-0549</a></span></td>
 </tr>
-<tr>
+<tr data-total="8500" data-adult="2250" data-student="2000" data-start="21" data-km="27.52">
 <th scope="row"><span class="h"><span class="n">6</span><a href="https://karaoke-shin.jp/shop-list/00590.html">American Dream Tennocho</a></span></th>
 <td data-l="Station">Tennocho</td>
 <td data-l="Night plan starts"><b>21:00</b><small>until 5:00</small></td>
@@ -138,7 +147,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=American%20Dream%20Tennocho%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%BF%9D%E5%9C%9F%E3%82%B1%E8%B0%B7%E5%8C%BA%E5%A4%A9%E7%8E%8B%E7%94%BA2-36-5"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(199deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>27.5 km south</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078938">050-1807-8938</a></span></td>
 </tr>
-<tr>
+<tr data-total="9600" data-adult="2600" data-student="2200" data-start="19" data-km="5.95">
 <th scope="row"><span class="h"><span class="n">7</span><a href="https://karaoke-shin.jp/shop-list/00583.html">Karaoke ALL Hakusan</a></span></th>
 <td data-l="Station">Hakusan</td>
 <td data-l="Night plan starts"><b>19:00</b><small>until 5:00</small></td>
@@ -150,7 +159,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Karaoke%20ALL%20Hakusan%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%87%E4%BA%AC%E5%8C%BA%E7%99%BD%E5%B1%B15-33-14"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(52deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>5.9 km northeast</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078860">050-1807-8860</a></span></td>
 </tr>
-<tr>
+<tr data-total="9600" data-adult="2700" data-student="2100" data-start="23" data-km="10.72">
 <th scope="row"><span class="h"><span class="n">8</span><a href="https://karaoke-shin.jp/shop-list/00577.html">Karaoke ALL Seijo</a></span></th>
 <td data-l="Station">Seijogakuen-mae</td>
 <td data-l="Night plan starts"><b>23:00</b><small>until 5:00</small></td>
@@ -162,7 +171,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Karaoke%20ALL%20Seijo%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E6%88%90%E5%9F%8E6-9-6"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(240deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>10.7 km southwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078791">050-1807-8791</a></span></td>
 </tr>
-<tr>
+<tr data-total="10120" data-adult="2530" data-student="2530" data-start="0" data-km="39.19">
 <th scope="row"><span class="h"><span class="n">9</span><a href="https://www.kaikatsu.jp/shop/detail/20705.html">Kaikatsu CLUB Kanazawa-Bunko</a></span></th>
 <td data-l="Station">Kanazawa-Bunko</td>
 <td data-l="Night plan starts"><b>Any time</b><small>for 9 hours</small></td>
@@ -174,7 +183,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Kaikatsu%20CLUB%20Kanazawa-Bunko%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%87%91%E6%B2%A2%E5%8C%BA%E9%87%9C%E5%88%A9%E8%B0%B7%E6%9D%B12%E4%B8%81%E7%9B%AE5-5"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(191deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>39.2 km south</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:0457911888">045-791-1888</a><small>Ask if they take bookings</small></span></td>
 </tr>
-<tr>
+<tr data-total="10200" data-adult="2800" data-student="2300" data-start="19" data-km="3.55">
 <th scope="row"><span class="h"><span class="n">10</span><a href="https://karaoke-shin.jp/shop-list/00576.html">Karaoke ALL Sasazuka</a></span></th>
 <td data-l="Station">Sasazuka</td>
 <td data-l="Night plan starts"><b>19:00</b><small>until 5:00</small></td>
@@ -186,7 +195,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Karaoke%20ALL%20Sasazuka%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%AC%B9%E5%A1%9A1-58-13"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(240deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>3.5 km southwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078764">050-1807-8764</a></span></td>
 </tr>
-<tr>
+<tr data-total="10200" data-adult="2700" data-student="2400" data-start="23" data-km="19.00">
 <th scope="row"><span class="h"><span class="n">11</span><a href="https://karaoke-shin.jp/shop-list/00588.html">Karaoke ALL Azamino</a></span></th>
 <td data-l="Station">Azamino</td>
 <td data-l="Night plan starts"><b>23:00</b><small>until 5:00</small></td>
@@ -198,7 +207,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Karaoke%20ALL%20Azamino%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E3%81%82%E3%81%96%E3%81%BF%E9%87%8E1-11-1"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(225deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>19.0 km southwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078917">050-1807-8917</a></span></td>
 </tr>
-<tr>
+<tr data-total="10296" data-adult="2860" data-student="2288" data-start="0" data-km="11.46">
 <th scope="row"><span class="h"><span class="n">12</span><a href="https://www.kaikatsu.jp/shop/detail/20320.html">Kaikatsu CLUB Omori</a></span></th>
 <td data-l="Station">Omori</td>
 <td data-l="Night plan starts"><b>Any time</b><small>for 9 hours</small></td>
@@ -210,7 +219,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Kaikatsu%20CLUB%20Omori%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E5%B1%B1%E7%8E%8B2-4-1"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(168deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>11.5 km south</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:0357181488">03-5718-1488</a></span></td>
 </tr>
-<tr>
+<tr data-total="10460" data-adult="2900" data-student="2330" data-start="19" data-km="9.08">
 <th scope="row"><span class="h"><span class="n">13</span><a href="https://karaoke-shin.jp/shop-list/00574.html">Karaoke ALL Kugayama</a></span></th>
 <td data-l="Station">Kugayama</td>
 <td data-l="Night plan starts"><b>19:00</b><small>until 5:00</small></td>
@@ -222,7 +231,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Karaoke%20ALL%20Kugayama%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E4%B9%85%E6%88%91%E5%B1%B15-8-17"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(269deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>9.1 km west</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078746">050-1807-8746</a></span></td>
 </tr>
-<tr>
+<tr data-total="10700" data-adult="3250" data-student="2100" data-start="18" data-km="11.42">
 <th scope="row"><span class="h"><span class="n">14</span><a href="https://karaoke-shin.jp/shop-list/00353.html">BanBan Narimasu</a></span></th>
 <td data-l="Station">Narimasu</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 5:00</small></td>
@@ -234,7 +243,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=BanBan%20Narimasu%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E6%88%90%E5%A2%971-28-18"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(327deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>11.4 km northwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://res-reserve.com/restaurants/banban129853">Book online</a><a class="btn" href="tel:05031340725">050-3134-0725</a></span></td>
 </tr>
-<tr>
+<tr data-total="10800" data-adult="3200" data-student="2200" data-start="18" data-km="14.09">
 <th scope="row"><span class="h"><span class="n">15</span><a href="https://karaoke-shin.jp/shop-list/00847.html">BanBan Kamata West Exit</a></span></th>
 <td data-l="Station">Kamata</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 8:00</small></td>
@@ -246,7 +255,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=BanBan%20Kamata%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E8%A5%BF%E8%92%B2%E7%94%B07-5-10"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(175deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>14.1 km south</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018076506">050-1807-6506</a></span></td>
 </tr>
-<tr>
+<tr data-total="11000" data-adult="2900" data-student="2600" data-start="18" data-km="19.17">
 <th scope="row"><span class="h"><span class="n">16</span><a href="https://karaoke-shin.jp/shop-list/00592.html">Mar Yurigaoka</a></span></th>
 <td data-l="Station">Yurigaoka</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 5:00</small></td>
@@ -258,7 +267,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Mar%20Yurigaoka%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E9%BA%BB%E7%94%9F%E5%8C%BA%E9%AB%98%E7%9F%B31-1-17"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(242deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>19.2 km southwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn" href="tel:05018078943">050-1807-8943</a></span></td>
 </tr>
-<tr>
+<tr data-total="11845" data-adult="3140" data-student="2590" data-start="18" data-km="23.53">
 <th scope="row"><span class="h"><span class="n">17</span><a href="https://www.cotedazur.jp/branch/detail/10103.html">Côte d&#x27;Azur Aobadai</a></span></th>
 <td data-l="Station">Aobadai</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 5:00</small></td>
@@ -270,7 +279,7 @@ td:nth-child(n+7){grid-column:1/-1}
 <td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=C%C3%B4te%20d%27Azur%20Aobadai%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E6%A6%8E%E3%81%8C%E4%B8%984-6"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate(225deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>23.5 km southwest</span></a></td>
 <td data-l="Reserve"><span class="acts"><a class="btn go" href="https://www.hotpepper.jp/strJ000876060/yoyaku/hpds/">Book online</a><a class="btn" href="tel:0459880288">045-988-0288</a></span></td>
 </tr>
-<tr>
+<tr data-total="12185" data-adult="3060" data-student="2840" data-start="18" data-km="15.91">
 <th scope="row"><span class="h"><span class="n">18</span><a href="https://www.cotedazur.jp/branch/detail/10262.html">Côte d&#x27;Azur Hiyoshi</a></span></th>
 <td data-l="Station">Hiyoshi</td>
 <td data-l="Night plan starts"><b>18:00</b><small>until 5:00</small></td>
@@ -290,6 +299,12 @@ const r=document.documentElement,b=document.getElementById('t');
 const set=v=>{r.dataset.theme=v;b.textContent=v==='light'?'Dim':'Light';try{localStorage.setItem('theme',v)}catch(e){}};
 let v='dim';try{v=localStorage.getItem('theme')||v}catch(e){}
 set(v);b.onclick=()=>set(r.dataset.theme==='light'?'dim':'light');
+const tb=document.querySelector('tbody'),bs=[...document.querySelectorAll('[data-s]')];
+let k='total',d=1;
+const sort=()=>{[...tb.rows].sort((x,y)=>(x.dataset[k]-y.dataset[k])*d||x.dataset.total-y.dataset.total||x.dataset.km-y.dataset.km).forEach((t,i)=>{t.querySelector('.n').textContent=i+1;tb.append(t)});
+bs.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===k);b.dataset.d=d>0?'up':'down'});
+document.querySelectorAll('[data-c]').forEach(h=>h.dataset.c===k?h.setAttribute('aria-sort',d>0?'ascending':'descending'):h.removeAttribute('aria-sort'))};
+bs.forEach(b=>b.addEventListener('click',()=>{d=b.dataset.s===k?-d:1;k=b.dataset.s;sort()}));sort();
 </script>
 </body>
 </html>
