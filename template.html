@@ -23,11 +23,11 @@ html,body{height:100%}
 body{display:flex;flex-direction:column}
 .wrap{flex:1;min-height:0;overflow:auto;padding:0 24px 24px;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
-thead th{position:sticky;top:0;z-index:1;background:var(--bg);text-align:left;font-size:15px;font-weight:600;color:var(--dim);padding:10px 8px;border-bottom:2px solid var(--line);vertical-align:bottom}
+thead th{position:sticky;top:0;z-index:1;background:var(--bg);text-align:left;font-size:15px;font-weight:600;color:var(--dim);padding:10px 7px;border-bottom:2px solid var(--line);vertical-align:bottom}
 thead small{display:block;font-weight:400;font-size:14px}
-tbody th,tbody td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+tbody th,tbody td{padding:14px 7px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 tbody tr:hover{background:var(--row)}
-tbody th{font-weight:700;font-size:17px;min-width:150px}
+tbody th{font-weight:700;font-size:17px;min-width:136px}
 tbody th .h{display:flex;align-items:baseline}
 tbody th a{color:var(--ink)}
 .n{flex:0 0 1.6em;color:var(--dim);font-weight:600}
@@ -74,7 +74,8 @@ let v='dim';try{v=localStorage.getItem('theme')||v}catch(e){}
 set(v);b.onclick=()=>set(r.dataset.theme==='light'?'dim':'light');
 const tb=document.querySelector('tbody'),bs=[...document.querySelectorAll('[data-s]')];
 let k='total',d=1;
-const sort=()=>{[...tb.rows].sort((x,y)=>(isNaN(x.dataset[k])?x.dataset[k].localeCompare(y.dataset[k]):x.dataset[k]-y.dataset[k])*d||x.dataset.total-y.dataset.total||x.dataset.km-y.dataset.km).forEach((t,i)=>{t.querySelector('.n').textContent=i+1;tb.append(t)});
+const U=t=>+t.dataset[k]===9999999||(k==='start'&&+t.dataset[k]===99)?1:0;
+const sort=()=>{[...tb.rows].sort((x,y)=>(U(x)-U(y))||(isNaN(x.dataset[k])?x.dataset[k].localeCompare(y.dataset[k]):x.dataset[k]-y.dataset[k])*d||x.dataset.total-y.dataset.total||x.dataset.km-y.dataset.km).forEach((t,i)=>{t.querySelector('.n').textContent=i+1;tb.append(t)});
 bs.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===k);b.dataset.d=d>0?'up':'down'});
 document.querySelectorAll('[data-c]').forEach(h=>h.dataset.c===k?h.setAttribute('aria-sort',d>0?'ascending':'descending'):h.removeAttribute('aria-sort'))};
 bs.forEach(b=>b.addEventListener('click',()=>{d=b.dataset.s===k?-d:1;k=b.dataset.s;sort()}));sort();

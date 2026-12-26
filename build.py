@@ -15,7 +15,8 @@ def way(lat, lon):
     return km, b, DIRS[round(b / 45) % 8]
 
 yen = lambda n: f"¥{n:,}"
-def four(p, extra=0): return p[0] * 2 + p[1] * 2 + extra
+def four(p, extra=0): return None if None in p else p[0] * 2 + p[1] * 2 + extra
+BIG = 9999999
 
 rows = []
 for s in SHOPS:
@@ -26,10 +27,11 @@ for s in SHOPS:
     else:
         base, tot = s["base"], four(s["base"], s.get("extra", 0))
         cp, ct = (c["prices"], four(c["prices"])) if c else (None, None)
-    rows.append((ct or tot, s, base, tot, cp, ct))
+    rows.append((ct or tot or BIG, s, base, tot, cp, ct))
 rows.sort(key=lambda r: r[0])
 
-def price(b, c, about=False, bar=0, alt=None):
+def price(b, c, about=False, bar=0, alt=None, hint=""):
+    if b is None: return f'<b class="p">Ask shop</b>' + (f'<small>{hint}</small>' if hint else '')
     a = "about " if about else ""
     r = lambda n: yen(math.ceil(n))
     if alt: return f'<span class="w"><b class="p">{a}{r(b)}</b></span><span class="w"><i>{alt[0]}</i><span class="p">{a}{r(alt[1])}</span></span>'
@@ -48,19 +50,19 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     if s.get("need"): deal.append(f'<small>{e(s["need"])}</small>')
     deal = "".join(deal) or '<small>None</small>'
     st, en = s["plan"]
-    plan = f'<b>{st}</b><small>{"for " + en if "hours" in en else "until " + en}</small>'
+    plan = f'<b>{st}</b>' + (f'<small>{"for " + en if "hours" in en else "until " + en}</small>' if en else "")
     tel = f'<a class="btn" href="tel:{s["tel"].replace("-", "")}">{s["tel"]}</a>'
     book = f'<a class="btn go" href="{e(s["book"])}">Book online</a>' if s["book"] else ""
     ask = "<small>Ask if they take bookings</small>" if s["id"] == "bunko" else ""
     dist = f"{km:.1f}" if km >= 1 else f"{km:.1f}"
     lo = cp or base
-    start = 0 if st == "Any time" else int(st[:2])
-    tr.append(f'''<tr data-total="{ct or tot}" data-adult="{lo[0]}" data-student="{lo[1]}" data-start="{start}" data-km="{km:.2f}" data-place="{e(s["name"])}" data-station="{e(s["station"])}" data-coupon="{0 if c else 1 if s.get("need") else 2}" data-drinks="{e(s["drinks"])}" data-book="{0 if s["book"] else 1}">
+    start = 0 if st == "Any time" else 99 if st == "Ask" else int(st[:2])
+    tr.append(f'''<tr data-total="{ct or tot or BIG}" data-adult="{lo[0] or BIG}" data-student="{lo[1] or BIG}" data-start="{start}" data-km="{km:.2f}" data-place="{e(s["name"])}" data-station="{e(s["station"])}" data-coupon="{0 if c else 1 if s.get("need") else 2}" data-drinks="{e(s["drinks"])}" data-book="{0 if s["book"] else 1}">
 <th scope="row"><span class="h"><span class="n">{n}</span><a href="{e(s["page"])}">{e(s["name"])}</a></span></th>
 <td >{e(s["station"])}</td>
 <td >{plan}</td>
-<td >{price(base[0], cp and cp[0], bar=s.get("bar", 0), alt=alt[0])}</td>
-<td >{price(base[1], cp and cp[1], ab, s.get("bar", 0), alt[1])}</td>
+<td >{price(base[0], cp and cp[0], bar=s.get("bar", 0), alt=alt[0], hint=s.get("hint", ("", ""))[0])}</td>
+<td >{price(base[1], cp and cp[1], ab, s.get("bar", 0), alt[1], s.get("hint", ("", ""))[1])}</td>
 <td  class="tot">{price(tot, ct, ab, 4 * s.get("bar", 0), alt[2])}</td>
 <td >{deal}</td>
 <td >{e(s["drinks"])}</td>
