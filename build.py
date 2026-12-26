@@ -18,6 +18,9 @@ yen = lambda n: f"¥{n:,}"
 def four(p, extra=0): return None if None in p else p[0] * 2 + p[1] * 2 + extra
 BIG = 9999999
 
+MAX_KM = 40
+SHOPS = [s for s in SHOPS if way(G[s["id"]]["lat"], G[s["id"]]["lon"])[0] <= MAX_KM]
+
 rows = []
 for s in SHOPS:
     c = s.get("coupon")
