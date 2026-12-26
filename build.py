@@ -52,17 +52,17 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     dist = f"{km:.1f}" if km >= 1 else f"{km:.1f}"
     lo = cp or base
     start = 0 if st == "Any time" else int(st[:2])
-    tr.append(f'''<tr data-total="{ct or tot}" data-adult="{lo[0]}" data-student="{lo[1]}" data-start="{start}" data-km="{km:.2f}">
+    tr.append(f'''<tr data-total="{ct or tot}" data-adult="{lo[0]}" data-student="{lo[1]}" data-start="{start}" data-km="{km:.2f}" data-place="{e(s["name"])}" data-station="{e(s["station"])}" data-coupon="{0 if c else 1 if s.get("need") else 2}" data-drinks="{e(s["drinks"])}" data-book="{0 if s["book"] else 1}">
 <th scope="row"><span class="h"><span class="n">{n}</span><a href="{e(s["page"])}">{e(s["name"])}</a></span></th>
-<td data-l="Station">{e(s["station"])}</td>
-<td data-l="Night plan starts">{plan}</td>
-<td data-l="Shakaijin">{price(base[0], cp and cp[0])}</td>
-<td data-l="Gakusei">{price(base[1], cp and cp[1], ab)}</td>
-<td data-l="4 people (2+2)" class="tot">{price(tot, ct, ab)}</td>
-<td data-l="Coupon">{deal}</td>
-<td data-l="Drinks">{e(s["drinks"])}</td>
-<td data-l="From Shinjuku Station"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query={q}"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate({b:.0f}deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span><span class="mt">Map: </span>{dist} km {d}</span></a></td>
-<td data-l="Reserve"><span class="acts">{book}{tel}{ask}</span></td>
+<td >{e(s["station"])}</td>
+<td >{plan}</td>
+<td >{price(base[0], cp and cp[0])}</td>
+<td >{price(base[1], cp and cp[1], ab)}</td>
+<td  class="tot">{price(tot, ct, ab)}</td>
+<td >{deal}</td>
+<td >{e(s["drinks"])}</td>
+<td ><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query={q}"><svg viewBox="0 0 20 20" aria-hidden="true" style="transform:rotate({b:.0f}deg)"><path d="M10 2l6 15-6-3.4L4 17z"/></svg><span>{dist} km {d}</span></a></td>
+<td ><span class="acts">{book}{tel}{ask}</span></td>
 </tr>''')
 now = datetime.now(timezone(timedelta(hours=9)))
 html = open("template.html", encoding="utf-8").read().replace("{{ROWS}}", "\n".join(tr)).replace("{{UPDATED}}", f"{now.month}/{now.day} {now:%H:%M}")
