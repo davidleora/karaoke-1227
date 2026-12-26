@@ -8,7 +8,8 @@ def r1(k, name, st, page, adult, student, tel):
     o = 440
     return dict(id=k, name=name, station=st, page=R + page, plan=("18:00", "6:00"),
         base=(adult + o, student + o),
-        drinks="1 order each (¥440, in the price). Own drinks OK", tel=tel, book=RB)
+        bar=120,
+        drinks="1 order each: ¥440 (in the price), or the unlimited soft drink bar, about ¥560. Alcohol from ¥100. Own drinks OK", tel=tel, book=RB)
 
 def shin(k, name, st, n, adult, student, tel, start, end="5:00", drinks="Free soft drinks", book=None):
     return dict(id=k, name=name, station=st, page=f"{K}{n}.html", plan=(start, end), base=(adult, student),
