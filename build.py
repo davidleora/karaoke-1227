@@ -2,8 +2,8 @@ import json, math, sys, urllib.parse
 from datetime import datetime, timezone, timedelta
 from html import escape as e
 from html.parser import HTMLParser
-from data import SHOPS
-G = json.load(open("geo.json"))
+from data import SHOPS, KANTO
+G = json.load(open("geo.json")) | KANTO["geo"]
 S = (35.6896, 139.7006)
 DIRS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
 
@@ -44,6 +44,7 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     g = G[s["id"]]; km, b, d = way(g["lat"], g["lon"])
     q = urllib.parse.quote(s["name"].replace("West Exit", "").strip() + " " + g["addr"])
     c = s.get("coupon"); ab = s.get("about")
+    walk = f'<small>{s["walk"] / 1000:.1f} km from the station</small>' if s.get("walk", 0) > 1000 else ""
     deal = []
     al = s.get("alt"); alt = [(al[0], v) for v in (al[1][0], al[1][1], four(al[1]))] if al else [None] * 3
     if c: deal.append(f'<a href="{e(c["url"])}">{e(c["name"])}</a><small>{e(c["note"])}</small>')
@@ -59,7 +60,7 @@ for n, (_, s, base, tot, cp, ct) in enumerate(rows, 1):
     start = 0 if st == "Any time" else 99 if st == "Ask" else int(st[:2])
     tr.append(f'''<tr data-total="{ct or tot or BIG}" data-adult="{lo[0] or BIG}" data-student="{lo[1] or BIG}" data-start="{start}" data-km="{km:.2f}" data-place="{e(s["name"])}" data-station="{e(s["station"])}" data-coupon="{0 if c else 1 if s.get("need") else 2}" data-drinks="{e(s["drinks"])}" data-book="{0 if s["book"] else 1}">
 <th scope="row"><span class="h"><span class="n">{n}</span><a href="{e(s["page"])}">{e(s["name"])}</a></span></th>
-<td >{e(s["station"])}</td>
+<td>{e(s["station"])}{walk}</td>
 <td >{plan}</td>
 <td >{price(base[0], cp and cp[0], bar=s.get("bar", 0), alt=alt[0], hint=s.get("hint", ("", ""))[0])}</td>
 <td >{price(base[1], cp and cp[1], ab, s.get("bar", 0), alt[1], s.get("hint", ("", ""))[1])}</td>
@@ -84,4 +85,5 @@ class P(HTMLParser):
 p = P(); p.feed(html); assert not p.st, p.st
 assert p.rows == len(SHOPS) + 1 and p.cells == 10 * p.rows, (p.rows, p.cells)
 open("index.html", "w", encoding="utf-8").write(html)
-for r in rows: print(r[1]["name"], r[3], r[5])
+print(len(rows), sum(r[3] is not None for r in rows))
+for r in rows[:12]: print(r[1]["name"], r[3])

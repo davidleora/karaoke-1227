@@ -105,3 +105,7 @@ SHOPS = [
  ask("j_mukogaoka", "JOYSOUND Mukogaoka-Yuen", "Mukogaoka-Yuen", "https://shop.joysound.com/shop/joysound-mukogaokayuen/", ("18:00", "5:00"), "Free soft drinks", "044-911-4400", "https://reserve.joysound.com/reserve/shop_search?prefecture_id=14&location_cd=85"),
  ask("j_aobadai", "JOYSOUND Aobadai", "Aobadai", "https://shop.joysound.com/shop/joysound-aobadai/", ("18:00", "5:00"), "Free soft drinks. Own drinks OK", "045-989-4520", "https://reserve.joysound.com/reserve/shop_search?prefecture_id=14&location_cd=157"),
 ]
+
+import json
+KANTO = json.load(open("kanto.json", encoding="utf-8"))
+SHOPS += KANTO["shops"]
